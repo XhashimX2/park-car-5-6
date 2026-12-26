@@ -26,6 +26,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install, build web and sync Capacitor
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+          sed -i 's/lintOptions {/lint {/' android/capacitor-cordova-android-plugins/build.gradle || true
       - name: Use fixed debug keystore
         run: |
           mkdir -p ~/.android
